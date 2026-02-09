@@ -1,10 +1,10 @@
 # MeSH: Memory-as-State-Highways for Recursive Transformers
-This repository contains the implementation for the paper: "MeSH: Memory-as-State-Highways for Recursive Transformers (under review)."  Our implementation is built upon the **LLaMA-Factory** framework.
+This repository hosts the official code implementation for the paper “**MeSH: Memory-as-State-Highways for Recursive Transformers**”, accepted at ICLR 2026. [[arXiv](https://arxiv.org/abs/2510.07739)][[OpenReview](https://openreview.net/forum?id=IhTrFvY7p3)]
 
 ## Setup
 ```bash
-git clone https://anonymous.4open.science/r/MeSH-5E25/
-cd MeSH-5E25
+git clone https://github.com/LivingFutureLab/Mesh/
+cd Mesh
 conda create -n mesh python=3.10
 conda activate mesh
 pip install -e ".[torch,metrics,deepspeed]"
@@ -44,7 +44,7 @@ bash ./scripts/main_experiments/pythia_1.4b_pile_recursive_mesh__4_8R2_4.sh
 ```
 
 ## Evaluation
-After training is complete, a checkpoint will be saved to the directory specified by ```--output_dir``` in the script. Downstream task performance can be measured using the **LM Evaluation Harness**.
+After training is complete, a checkpoint will be saved to the directory specified by ```--output_dir``` in the script. Downstream task performance can be measured using the [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness).
 ```bash
 # Example: Evaluating a trained checkpoint
 lm_eval --model hf \
@@ -53,3 +53,6 @@ lm_eval --model hf \
     --num_fewshot 5 \
     --batch_size auto
 ```
+
+## Acknowledgements
+This repository is built upon the [LLaMA-Factory](https://github.com/hiyouga/LlamaFactory) framework. We also refer to the implementation of [PonderingLM](https://github.com/LUMIA-Group/PonderingLM) for parts of the recursive modeling design.
